@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home{% endblock title %}
+{% block links %}
+    <link rel="stylesheet" href=" {% static "css/home.css" %} ">
+{% endblock links %}
+
+{% block contents %}
+    <section class="container card-group">
+        {% for room in rooms %}
+            <div class="card {{ room.name|lower|slugify }} card">
+                <div class="card-body">
+                    <h3 class="card-title">{{ room.name }}</h3>
+                <p class="card-text">{{ room.capacity }} {% if room.capacity == 1 %}Person{% else %}People{% endif %} Capacity</p>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'book_room' room.id %}" class="btn btn-warning">Book Now</a>
+                {% else %}
+                    <a href="{% url 'login' %}?next={% url 'book_room' room.id %}" class="btn btn-warning">Book Now</a>
+                {% endif %}
+                
+                </div>
+            </div>
+        {% empty %}
+            <p>No rooms available.</p>
+        {% endfor %}
+    </section>
+{% endblock contents %}

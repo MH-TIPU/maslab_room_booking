@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}500 | Server Error{% endblock %}
+
+{% block contents %}
+<div class="error-wrapper">
+    <h1 class="error-code">500</h1>
+    <p class="error-message">Oops! Something went wrong on our server.</p>
+    <a href="{% url 'home' %}" class="btn-home">
+        <i class="fa fa-sync"></i> Try Again
+    </a>
+</div>
+
+<style>
+.error-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
+}
+.error-code {
+    font-size: 8rem;
+    font-weight: 900;
+    color: #3498db;
+    text-shadow: 3px 3px 15px rgba(0,0,0,0.2);
+    animation: shake 1.5s infinite;
+}
+.error-message {
+    font-size: 1.5rem;
+    margin: 20px 0;
+    color: #555;
+}
+.btn-home {
+    background: linear-gradient(135deg, #3498db, #2c80b4);
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    transition: transform 0.2s, background 0.3s;
+}
+.btn-home:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #2c80b4, #23638c);
+}
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+</style>
+{% endblock %}

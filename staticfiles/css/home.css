@@ -1,0 +1,68 @@
+.card {
+  margin: 0 15px;
+  height: 25vh;
+  border: none;
+  background-color: rgb(255, 248, 235);
+  /* text-align center already for horizontal text alignment */
+  text-align: center;
+}
+
+.card .card-title{
+    text-transform: uppercase;
+}
+
+.card .card-body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* vertical center */
+  align-items: center;     /* horizontal center */
+}
+
+.login-box {
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      border-radius: 15px;
+      overflow: hidden;
+    }
+    .login-left {
+      background-color: #fff;
+      padding: 3rem;
+    }
+    .login-right {
+      background: linear-gradient(135deg, #667eea, #764ba2); /* You can change this gradient */
+      color: white;
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .form-control {
+      border-radius: 30px;
+      padding-left: 40px;
+    }
+    .input-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #aaa;
+    }
+    .position-relative .form-control {
+      padding-left: 2.5rem;
+    }
+    .btn-rounded {
+      border-radius: 30px;
+    }
+    .social-icons a {
+      margin: 0 0.5rem;
+      font-size: 1.2rem;
+      color: #333;
+    }
+    .remember-me {
+      display: flex;
+      align-items: center;
+    }
+
+
+    
